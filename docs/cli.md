@@ -101,6 +101,8 @@ If you need to pipe the list of unformatted files to another command, you can u
 | `1`  | Something wasn’t formatted properly |
 | `2`  | Something’s wrong with Prettier     |
 
+When checking code from stdin, `--check` and `--list-different` exit with code `2` if the input contains a syntax error.
+
 ## `--debug-check`
 
 If you're worried that Prettier will change the correctness of your code, add `--debug-check` to the command. This will cause Prettier to print an error message if it detects that code correctness might have changed. Note that `--write` cannot be used with `--debug-check`.

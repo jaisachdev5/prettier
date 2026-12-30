@@ -111,6 +111,9 @@ async function listDifferent(context, input, options, filename) {
     }
   } catch (error) {
     context.logger.error(error.message);
+    if (error?.loc) {
+      process.exitCode = 2;
+    }
   }
 
   return true;

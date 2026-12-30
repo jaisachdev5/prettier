@@ -1,3 +1,17 @@
+test.each(["--check", "--list-different"])(
+  "%s exits with 2 for invalid syntax on stdin",
+  async (flag) => {
+    const { status, stdout, stderr } = await runCli(
+      "cli/with-shebang",
+      [flag, "--parser", "babel"],
+      { input: "function foo) {}" },
+    );
+    expect(status).toBe(2);
+    expect(stdout).toBe("");
+    expect(stderr).toContain("Unexpected token");
+  },
+);
+
 describe("checks stdin with --list-different", () => {
   runCli("cli/with-shebang", ["--list-different", "--parser", "babel"], {
     input: "0",
