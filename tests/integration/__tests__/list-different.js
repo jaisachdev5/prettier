@@ -12,6 +12,22 @@ test.each(["--check", "--list-different"])(
   },
 );
 
+test("reports a plugin parser's syntax error without location information", async () => {
+  const { status, stderr } = await runCli(
+    "cli/with-shebang",
+    [
+      "--list-different",
+      "--plugin",
+      "../../plugins/languages/syntax-error.js",
+      "--parser",
+      "syntax-error",
+    ],
+    { input: "invalid" },
+  );
+  expect(stderr).toContain("Invalid input");
+  expect(status).toBe(2);
+});
+
 describe("checks stdin with --list-different", () => {
   runCli("cli/with-shebang", ["--list-different", "--parser", "babel"], {
     input: "0",

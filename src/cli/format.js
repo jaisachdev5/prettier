@@ -111,7 +111,7 @@ async function listDifferent(context, input, options, filename) {
     }
   } catch (error) {
     context.logger.error(error.message);
-    if (error?.loc) {
+    if (error instanceof SyntaxError || error?.loc) {
       process.exitCode = 2;
     }
   }
